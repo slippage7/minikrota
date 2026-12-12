@@ -39,6 +39,20 @@
     return start;
   }
 
+  function slug(value) {
+    var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" };
+    return String(value == null ? "" : value)
+      .toLowerCase()
+      .replace(/[çğıöşüâîû]/g, function (ch) { return map[ch]; })
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function pricePill(price) {
+    var free = Number(price) === 0;
+    return '<span class="price-pill' + (free ? " is-free" : "") + '">' + esc(formatPrice(price)) + "</span>";
+  }
+
   function formatPrice(price) {
     if (Number(price) === 0) return "Ücretsiz";
     return Number(price) + " TL";
@@ -77,9 +91,17 @@
     var past = filter && !filter.isUpcoming(event) ? '<p class="past-flag">Tarihi geçti</p>' : "";
     var badge = event.sample ? '<p class="sample-flag">Örnek Etkinlik</p>' : "";
     return (
-      '<article class="card">' +
+      '<article class="card" data-cat="' +
+      esc(slug(event.category)) +
+      '">' +
+      '<div class="card-top">' +
+      '<p class="cat-chip">' +
+      esc(event.category) +
+      "</p>" +
       badge +
       past +
+      pricePill(event.price) +
+      "</div>" +
       '<h3><a href="/etkinlik?id=' +
       encodeURIComponent(event.id) +
       '">' +
@@ -106,13 +128,6 @@
       "<span>" +
       esc(formatAge(event)) +
       "</span></li>" +
-      "<li>" +
-      icon("tag") +
-      "<span>" +
-      esc(event.category) +
-      " · " +
-      esc(formatPrice(event.price)) +
-      "</span></li>" +
       "</ul></article>"
     );
   }
@@ -120,7 +135,7 @@
   function renderInto(el, events) {
     if (!el) return;
     if (!events.length) {
-      el.innerHTML = '<div class="empty"><p>Bu filtrelere uyan örnek etkinlik yok.</p></div>';
+      el.innerHTML = '<div class="empty"><p><strong>Sonuç bulunamadı</strong></p><p>Bu filtrelere uyan örnek etkinlik yok. Filtreleri gevşetmeyi dene.</p></div>';
       return;
     }
     el.innerHTML = events.map(renderCard).join("");
@@ -254,7 +269,9 @@
           if (event.category === cat) count += 1;
         });
         return (
-          '<a class="cat-card" href="/etkinlikler?kategori=' +
+          '<a class="cat-card" data-cat="' +
+          esc(slug(cat)) +
+          '" href="/etkinlikler?kategori=' +
           encodeURIComponent(cat) +
           '"><span>' +
           esc(cat) +
@@ -309,16 +326,19 @@
     if (!found) {
       document.title = "Etkinlik bulunamadı — Minik Rota";
       root.innerHTML =
-        '<div class="empty"><h1>Etkinlik bulunamadı</h1><p>Bu kimlik örnek kayıtlarla eşleşmiyor.</p><p><a href="/etkinlikler">Etkinliklere dön</a></p></div>';
+        '<div class="empty"><h1>Etkinlik bulunamadı</h1><p>Bu kimlik örnek kayıtlarla eşleşmiyor.</p><p><a class="back-link" href="/etkinlikler">← Etkinliklere dön</a></p></div>';
       return;
     }
     document.title = found.title + " — Minik Rota";
     var past = filter.isUpcoming(found) ? "" : '<p class="past-flag">Tarihi geçti</p>';
     var badge = found.sample ? '<p class="sample-flag">Örnek Etkinlik</p>' : "";
     root.innerHTML = [
-      '<article class="detail">',
+      '<article class="detail" data-cat="' + esc(slug(found.category)) + '">',
+      '<div class="card-top"><p class="cat-chip">' + esc(found.category) + "</p>",
       badge,
       past,
+      pricePill(found.price),
+      "</div>",
       "<h1>",
       esc(found.title),
       "</h1>",
@@ -350,7 +370,7 @@
       fact("Kaynak", externalOrNote(found.sourceUrl, "Kaynak bağlantısı örnek")),
       fact("Son doğrulama", esc(formatISODate(found.verified))),
       "</dl>",
-      '<p><a href="/etkinlikler">Etkinliklere dön</a></p>',
+      '<p><a class="back-link" href="/etkinlikler">← Etkinliklere dön</a></p>',
       "</article>",
     ].join("");
   }

@@ -25,12 +25,33 @@
       </nav>
     </div>
   </header>
+  <section class="hero" aria-labelledby="ana-baslik">
+    <svg class="hero-art" viewBox="0 0 520 320" fill="none" aria-hidden="true">
+      <path d="M20 280C90 280 110 190 190 190s90 90 160 40 40-150 110-170" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14" opacity=".55"/>
+      <circle cx="20" cy="280" r="11" fill="#fff" stroke="currentColor" stroke-width="4"/>
+      <g transform="translate(170 120)">
+        <path d="M20 58S40 38 40 22a20 20 0 1 0-40 0c0 16 20 36 20 36z" fill="currentColor"/>
+        <circle cx="20" cy="22" r="7" fill="#fff"/>
+      </g>
+      <g transform="translate(330 150)">
+        <path d="M20 58S40 38 40 22a20 20 0 1 0-40 0c0 16 20 36 20 36z" fill="#1f1a17"/>
+        <circle cx="20" cy="22" r="7" fill="#fff"/>
+      </g>
+      <g transform="translate(440 6)">
+        <path d="M4 66V6" stroke="#1f1a17" stroke-width="5" stroke-linecap="round"/>
+        <path d="M4 8h44l-12 14 12 14H4z" fill="currentColor"/>
+      </g>
+    </svg>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">İstanbul · Çocuk etkinlikleri</p>
+      <h1 id="ana-baslik">Çocuğunla İstanbul'u keşfet!</h1>
+      <p class="subtitle">İstanbul'daki çocuk etkinliklerini ilçe, yaş ve kategoriye göre kolayca bul.</p>
+      <p class="lede-note">Küçük keşifler, güzel anılar. Aşağıdaki kayıtlar gerçek ilan değildir; hepsi <strong>Örnek Etkinlik</strong> olarak işaretlidir.</p>
+    </div>
+  </section>
   <main id="icerik">
     <div class="wrap">
-      <h1>Çocuğunla İstanbul'u keşfet!</h1>
-      <p class="subtitle">İstanbul'daki çocuk etkinliklerini kolayca keşfet.</p>
-      <p class="lede-note">Küçük keşifler, güzel anılar. Aşağıdaki kayıtlar gerçek ilan değildir; hepsi <strong>Örnek Etkinlik</strong> olarak işaretlidir.</p>
-      <form class="search-form" id="arama" action="/etkinlikler" method="get">
+      <form class="search-form hero-search" id="arama" action="/etkinlikler" method="get">
         <div class="field">
           <label for="ilce">İlçe</label>
           <select id="ilce" name="ilce"><option value="">Tümü</option></select>
