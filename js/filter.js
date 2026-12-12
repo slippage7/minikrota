@@ -11,8 +11,26 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  // Örnek veri bu güne göre düzenlenir: 12 Aralık 2026, cumartesi.
-  var TODAY = "2026-12-12";
+  // Bugün: ziyaretçinin cihaz saatinden değil, İstanbul saatine göre hesaplanır.
+  function todayISO() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Istanbul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
+    } catch (e) {
+      /* eski tarayıcı: aşağıdaki yedeğe düş */
+    }
+    var d = new Date();
+    return (
+      d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")
+    );
+  }
+
+  var TODAY = todayISO();
 
   var DISTRICTS = [
     "Adalar",

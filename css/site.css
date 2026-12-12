@@ -33,7 +33,12 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(194, 65, 12, 0.12);
+}
 
 body {
   margin: 0;
@@ -73,7 +78,7 @@ a:hover { color: var(--brand); }
 .skip:focus { top: 0.6rem; }
 
 .wrap {
-  width: min(1120px, calc(100% - 2.5rem));
+  width: min(1120px, calc(100% - 2.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   margin-inline: auto;
 }
 
@@ -87,6 +92,7 @@ a:hover { color: var(--brand); }
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .header-inner {
@@ -112,14 +118,11 @@ a:hover { color: var(--brand); }
 .logo:hover { color: var(--ink); }
 
 .logo-mark {
-  box-sizing: content-box;
-  padding: 7px;
-  width: 22px;
-  height: 22px;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #ea580c, #c2410c);
-  color: #fff;
-  box-shadow: 0 4px 10px -2px rgba(194, 65, 12, 0.5);
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px -2px rgba(194, 65, 12, 0.45);
 }
 
 .site-nav {
@@ -156,9 +159,11 @@ a:hover { color: var(--brand); }
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: 0.5rem 1rem;
+  min-height: 2.75rem;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 /* ---------- Ana yapı ---------- */
@@ -257,7 +262,7 @@ h2 {
 
 .hero + main { padding-top: 0; }
 
-.hero-search { margin-top: -3.25rem; position: relative; z-index: 2; }
+.search-form.hero-search { margin-top: -3.25rem; position: relative; z-index: 2; }
 
 /* ---------- Formlar ---------- */
 
@@ -302,6 +307,23 @@ select {
   font: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
+
+input[type="date"],
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="date"] {
+  display: block;
+  text-align: left;
+  min-height: 2.9rem;
+}
+
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 
 select {
   appearance: none;
@@ -429,12 +451,16 @@ select:focus {
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.card:hover,
-.place:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: #e3c9ac;
+@media (hover: hover) {
+  .card:hover,
+  .place:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #e3c9ac;
+  }
 }
+
+.card:active { transform: scale(0.99); }
 
 .card-top {
   display: flex;
@@ -708,7 +734,7 @@ select:focus {
   margin-top: 2rem;
   background: var(--night);
   color: #d6d3d1;
-  padding: 3rem 0 2.25rem;
+  padding: 3rem 0 calc(2.25rem + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-inner {
@@ -770,13 +796,15 @@ select:focus {
 
   .site-nav.is-open { display: flex; }
 
-  .site-nav a { padding: 0.65rem 0.85rem; }
+  .site-nav a { padding: 0.8rem 0.95rem; font-size: 1.02rem; }
+
+  .site-footer nav a { padding: 0.3rem 0; }
 
   .filter-form { grid-template-columns: 1fr 1fr; }
 
   .facts div { grid-template-columns: 1fr; gap: 0.1rem; }
 
-  .hero-inner { padding: 2.25rem 0 4.5rem; }
+  .hero-inner { padding: 2rem 0 5rem; }
   .hero-art { display: none; }
 
   .footer-inner { grid-template-columns: 1fr; }
@@ -784,7 +812,18 @@ select:focus {
 }
 
 @media (max-width: 560px) {
-  .wrap { width: calc(100% - 2rem); }
+  .wrap { width: calc(100% - 2rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+
+  h1 { font-size: clamp(1.8rem, 8vw, 2.2rem); }
+
+  .hero h1 { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+
+
+  .button { width: 100%; }
+
+  .filter-actions { flex-direction: column; align-items: stretch; text-align: center; }
+
+  .text-action { padding: 0.5rem 0; }
 
   .search-form,
   .filter-form { grid-template-columns: 1fr; padding: 1rem; }

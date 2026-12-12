@@ -165,6 +165,14 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") close();
     });
+    document.addEventListener("click", function (event) {
+      if (!nav.classList.contains("is-open")) return;
+      if (event.target.closest("#site-nav") || event.target.closest(".nav-toggle")) return;
+      close();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 760) close();
+    });
   }
 
   function fillSelect(select, items, valueOf, labelOf) {
@@ -257,6 +265,20 @@
     var all = data();
     var upcoming = filter.sortEvents(filter.filterEvents(all, { upcoming: true }));
     var weekend = filter.sortEvents(filter.filterEvents(all, { weekend: true }));
+    var weekendLink = document.getElementById("hafta-etiket");
+    if (weekendLink && filter.weekendDates) {
+      var days = filter.weekendDates(filter.TODAY);
+      var first = String(days[0]).split("-");
+      var last = String(days[1]).split("-");
+      if (first.length === 3 && last.length === 3) {
+        var fm = MONTHS[Number(first[1]) - 1];
+        var lm = MONTHS[Number(last[1]) - 1];
+        weekendLink.textContent =
+          fm === lm
+            ? Number(first[2]) + "–" + Number(last[2]) + " " + lm
+            : Number(first[2]) + " " + fm + " – " + Number(last[2]) + " " + lm;
+      }
+    }
     var free = filter.sortEvents(filter.filterEvents(all, { upcoming: true, freeOnly: true }));
     renderInto(document.getElementById("yaklasan"), upcoming.slice(0, 6));
     renderInto(document.getElementById("hafta-sonu"), weekend);
