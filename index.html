@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minik Rota — Çocuğunla İstanbul'u keşfet</title>
+  <meta name="description" content="İstanbul'daki çocuk etkinliklerini ilçe, tarih, yaş ve kategoriye göre keşfet.">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/">
+        <svg class="logo-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        Minik Rota
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <a href="/" aria-current="page">Ana Sayfa</a>
+        <a href="/etkinlikler">Etkinlikler</a>
+        <a href="/ucretsiz">Ücretsiz Etkinlikler</a>
+        <a href="/kesfet">Keşfet</a>
+        <a href="/hakkimizda">Hakkımızda</a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik">
+    <div class="wrap">
+      <h1>Çocuğunla İstanbul'u keşfet!</h1>
+      <p class="subtitle">İstanbul'daki çocuk etkinliklerini kolayca keşfet.</p>
+      <p class="lede-note">Küçük keşifler, güzel anılar. Aşağıdaki kayıtlar gerçek ilan değildir; hepsi <strong>Örnek Etkinlik</strong> olarak işaretlidir.</p>
+      <form class="search-form" id="arama" action="/etkinlikler" method="get">
+        <div class="field">
+          <label for="ilce">İlçe</label>
+          <select id="ilce" name="ilce"><option value="">Tümü</option></select>
+        </div>
+        <div class="field">
+          <label for="tarih">Tarih</label>
+          <input id="tarih" name="tarih" type="date">
+        </div>
+        <div class="field">
+          <label for="yas">Yaş grubu</label>
+          <select id="yas" name="yas"><option value="">Tümü</option></select>
+        </div>
+        <div class="field">
+          <label for="kategori">Etkinlik kategorisi</label>
+          <select id="kategori" name="kategori"><option value="">Tümü</option></select>
+        </div>
+        <div class="filter-actions">
+          <button class="button" type="submit">Etkinlik ara</button>
+        </div>
+      </form>
+
+      <section class="section" aria-labelledby="yaklasan-baslik">
+        <div class="section-head">
+          <h2 id="yaklasan-baslik">Yaklaşan Etkinlikler</h2>
+          <a href="/etkinlikler">Tümünü gör</a>
+        </div>
+        <div class="card-grid" id="yaklasan"></div>
+      </section>
+
+      <section class="section" aria-labelledby="hafta-baslik">
+        <div class="section-head">
+          <h2 id="hafta-baslik">Bu Hafta Sonu</h2>
+          <a href="/etkinlikler?hafta=1">12–13 Aralık</a>
+        </div>
+        <div class="card-grid" id="hafta-sonu"></div>
+      </section>
+
+      <section class="section" aria-labelledby="ucretsiz-baslik">
+        <div class="section-head">
+          <h2 id="ucretsiz-baslik">Ücretsiz Etkinlikler</h2>
+          <a href="/ucretsiz">Ücretsiz sayfası</a>
+        </div>
+        <div class="card-grid" id="ucretsiz-liste"></div>
+      </section>
+
+      <section class="section" aria-labelledby="kat-baslik">
+        <div class="section-head">
+          <h2 id="kat-baslik">Popüler Kategoriler</h2>
+        </div>
+        <div class="cat-grid" id="kategoriler"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Minik Rota</p>
+      <p>Küçük keşifler, güzel anılar.</p>
+      <nav aria-label="Alt menü">
+        <a href="/hakkimizda">Hakkımızda</a>
+        <a href="/gizlilik">Gizlilik</a>
+        <a href="/hakkimizda#iletisim">İletişim</a>
+      </nav>
+      <p class="muted">Sosyal medya hesapları yakında.</p>
+    </div>
+  </footer>
+  <script src="/js/filter.js"></script>
+  <script src="/data/etkinlikler.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>
