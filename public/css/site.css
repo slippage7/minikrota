@@ -51,7 +51,7 @@
   --brand-soft: #fff1e6;
   --brand-ring: rgba(194, 65, 12, 0.22);
 
-  --header-bg: rgba(255, 250, 244, 0.86);
+  --header-bg: #fffaf4;
   --hero-a: #ffe0c7;
   --hero-a0: rgba(255, 224, 199, 0);
   --hero-b: #fff0dc;
@@ -132,12 +132,9 @@ a:hover { color: var(--brand); }
 
 .site-header {
   position: sticky;
-  transform: translateZ(0);
   top: 0;
   z-index: 30;
   background: var(--header-bg);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
-  backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -263,7 +260,7 @@ a:hover { color: var(--brand); }
   --brand-dark: #fdba74;
   --brand-soft: #3a2415;
   --brand-ring: rgba(251, 146, 60, 0.35);
-  --header-bg: rgba(23, 18, 15, 0.86);
+  --header-bg: #17120f;
   --hero-a: #3b2415;
   --hero-a0: rgba(59, 36, 21, 0);
   --hero-b: #2a1d14;
