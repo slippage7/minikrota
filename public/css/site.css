@@ -1,3 +1,21 @@
+/* El yazısı logo yazısı (Caveat, SIL OFL) – kendi sunucumuzdan yüklenir */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/caveat-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/caveat-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
 
@@ -127,15 +145,17 @@ a:hover { color: var(--brand); }
   display: inline-flex;
   align-items: baseline;
   gap: 0.28em;
-  font-size: 1.4rem;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.9;
 }
 
-.logo-minik { font-weight: 600; color: var(--ink); }
+.logo-minik { font-weight: 700; color: var(--ink); }
 
 .logo-rota {
-  font-weight: 850;
+  font-weight: 700;
   background: linear-gradient(100deg, #ea580c 10%, #b83a0a 90%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -838,7 +858,7 @@ select:focus {
 
 @media (max-width: 400px) {
   .logo-tag { display: none; }
-  .logo-word { font-size: 1.3rem; }
+  .logo-word { font-size: 1.8rem; }
 }
 
 @media (max-width: 560px) {
