@@ -38,7 +38,7 @@
   }
 
   function formatAge(event) {
-    if (event.ageMin == null || event.ageMax == null) return "Yaş belirtilmemiş";
+    if (event.ageMin == null || event.ageMax == null) return "Yaş Belirtilmemiş";
     if (event.ageMax >= 18) return event.ageMin + "+ yaş";
     return event.ageMin === event.ageMax ? event.ageMin + " yaş" : event.ageMin + "–" + event.ageMax + " yaş";
   }
@@ -341,7 +341,7 @@
   function notFound(root) {
     document.title = "Etkinlik bulunamadı — Minik Rota";
     root.innerHTML =
-      '<div class="empty"><h1>Etkinlik bulunamadı</h1><p>Bu etkinlik kaldırılmış ya da tarihi geçmiş olabilir.</p><p><a class="back-link" href="/etkinlikler">← Etkinliklere dön</a></p></div>';
+      '<div class="empty"><h1>Etkinlik bulunamadı</h1><p>Bu etkinlik kaldırılmış ya da tarihi geçmiş olabilir.</p><p><a class="back-link" href="/etkinlikler">← Etkinliklere Dön</a></p></div>';
   }
 
   function renderDetail() {
@@ -375,8 +375,8 @@
         (found.imageCredit ? "<figcaption>Görsel: " + esc(found.imageCredit) + "</figcaption>" : "") + "</figure>"
       : "";
 
-    var ticket = extLink(found.ticketUrl, "Bilet / rezervasyon sayfası");
-    var source = extLink(found.sourceUrl, "Orijinal duyuruyu gör");
+    var ticket = extLink(found.ticketUrl, "Bilet / Rezervasyon Sayfası");
+    var source = extLink(found.sourceUrl, "Orijinal Duyuruyu Gör");
 
     var priceText = esc(formatPrice(found)) + (found.priceNote ? " · " + esc(found.priceNote) : "");
     var whenText = esc(formatWhen(found)) + " · " + esc(formatTime(found));
@@ -393,19 +393,19 @@
       ticket ? '<span class="button-link">' + ticket + "</span>" : "",
       "</div>",
       '<dl class="facts">',
-      fact("Tarih ve saat", whenText),
-      found.hoursNote ? fact("Saat notu", esc(found.hoursNote)) : "",
+      fact("Tarih ve Saat", whenText),
+      found.hoursNote ? fact("Saat Notu", esc(found.hoursNote)) : "",
       fact("İlçe", '<a href="/etkinlikler?ilce=' + encodeURIComponent(found.district) + '">' + esc(found.district) + "</a>"),
       fact("Mekân", esc(found.venue)),
-      fact("Adres", esc(found.address) + ' · <a href="' + esc(mapsHref(found)) + '" rel="noopener noreferrer" target="_blank">Haritada aç</a>'),
-      fact("Yaş aralığı", esc(formatAge(found)) + (found.ageMin == null ? " · kaynakta belirtilmemiş" : "")),
+      fact("Adres", esc(found.address) + ' · <a href="' + esc(mapsHref(found)) + '" rel="noopener noreferrer" target="_blank">Haritada Aç</a>'),
+      fact("Yaş Aralığı", esc(formatAge(found)) + (found.ageMin == null ? " · kaynakta belirtilmemiş" : "")),
       fact("Ücret", priceText),
       fact("Kategori", '<a href="/etkinlikler?kategori=' + encodeURIComponent(found.category) + '">' + esc(found.category) + "</a>"),
       fact("Kaynak", esc(found.sourceName)),
-      fact("Son kontrol", esc(formatISODate(found.verified))),
+      fact("Son Kontrol", esc(formatISODate(found.verified))),
       "</dl>",
       '<p class="detail-note">Tarih, saat ve ücret kaynak tarafından değiştirilebilir. Katılmadan önce orijinal duyuruyu kontrol edin.</p>',
-      '<p><a class="back-link" href="/etkinlikler">← Etkinliklere dön</a></p>',
+      '<p><a class="back-link" href="/etkinlikler">← Etkinliklere Dön</a></p>',
       "</article>",
     ].join("");
     root.innerHTML = html;

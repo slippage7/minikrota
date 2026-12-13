@@ -18,7 +18,7 @@
         <img class="logo-mark" src="/img/emblem.svg" width="36" height="36" alt="">
         <span class="logo-text">
           <span class="logo-word"><span class="logo-minik">Minik</span><span class="logo-rota">Rota</span></span>
-          <span class="logo-tag">Yönetim paneli</span>
+          <span class="logo-tag">Yönetim Paneli</span>
         </span>
       </a>
       <button class="button button-quiet" type="button" id="cikis" hidden>Çıkış</button>
@@ -30,14 +30,14 @@
       <div id="durum" class="admin-banner" role="status" hidden></div>
 
       <section id="giris" class="admin-card login-card" hidden>
-        <h1>Yönetici girişi</h1>
+        <h1>Yönetici Girişi</h1>
         <form id="giris-form" novalidate>
           <div class="field">
             <label for="sifre">Şifre</label>
             <input id="sifre" type="password" autocomplete="current-password" required>
           </div>
           <p class="form-error" id="giris-hata" role="alert" hidden></p>
-          <button class="button" type="submit">Giriş yap</button>
+          <button class="button" type="submit">Giriş Yap</button>
         </form>
       </section>
 
@@ -64,7 +64,7 @@
                 <option value="past">Geçmiş</option>
               </select>
             </div>
-            <button class="button" type="button" id="yeni">+ Yeni etkinlik</button>
+            <button class="button" type="button" id="yeni">+ Yeni Etkinlik</button>
           </div>
           <p class="result-count" id="liste-ozet" aria-live="polite"></p>
           <div id="liste" class="admin-list"></div>
@@ -81,7 +81,7 @@
   <dialog id="form-dialog" class="admin-dialog" aria-labelledby="form-baslik">
     <form id="etkinlik-form" novalidate>
       <div class="dialog-head">
-        <h2 id="form-baslik">Yeni etkinlik</h2>
+        <h2 id="form-baslik">Yeni Etkinlik</h2>
         <button type="button" class="dialog-close" id="form-kapat" aria-label="Kapat">×</button>
       </div>
       <p class="form-error" id="form-genel" role="alert" hidden></p>
@@ -90,17 +90,17 @@
       <fieldset>
         <legend>Etkinlik</legend>
         <div class="field span-all"><label for="a-title">Başlık *</label><input id="a-title" name="title" maxlength="160"></div>
-        <div class="field span-all"><label for="a-summary">Kısa özet (kartta görünür)</label><input id="a-summary" name="summary" maxlength="240"></div>
+        <div class="field span-all"><label for="a-summary">Kısa Özet (Kartta Görünür)</label><input id="a-summary" name="summary" maxlength="240"></div>
         <div class="field span-all"><label for="a-description">Açıklama</label><textarea id="a-description" name="description" rows="5" maxlength="4000"></textarea></div>
       </fieldset>
 
       <fieldset>
-        <legend>Tarih ve saat (İstanbul saati)</legend>
-        <div class="field"><label for="a-startDate">Başlangıç tarihi *</label><input id="a-startDate" name="startDate" type="date"></div>
-        <div class="field"><label for="a-startTime">Başlangıç saati *</label><input id="a-startTime" name="startTime" type="time"></div>
-        <div class="field"><label for="a-endDate">Bitiş tarihi</label><input id="a-endDate" name="endDate" type="date"></div>
-        <div class="field"><label for="a-endTime">Bitiş saati</label><input id="a-endTime" name="endTime" type="time"></div>
-        <div class="field span-all"><label for="a-hoursNote">Saat notu (örn. “Hafta sonları 10:00–17:00”)</label><input id="a-hoursNote" name="hoursNote" maxlength="120"></div>
+        <legend>Tarih Ve Saat (İstanbul Saati)</legend>
+        <div class="field"><label for="a-startDate">Başlangıç Tarihi *</label><input id="a-startDate" name="startDate" type="date"></div>
+        <div class="field"><label for="a-startTime">Başlangıç Saati *</label><input id="a-startTime" name="startTime" type="time"></div>
+        <div class="field"><label for="a-endDate">Bitiş Tarihi</label><input id="a-endDate" name="endDate" type="date"></div>
+        <div class="field"><label for="a-endTime">Bitiş Saati</label><input id="a-endTime" name="endTime" type="time"></div>
+        <div class="field span-all"><label for="a-hoursNote">Saat Notu (Örn. “Hafta Sonları 10:00–17:00”)</label><input id="a-hoursNote" name="hoursNote" maxlength="120"></div>
       </fieldset>
 
       <fieldset>
@@ -111,29 +111,29 @@
       </fieldset>
 
       <fieldset>
-        <legend>Kitle ve ücret</legend>
+        <legend>Kitle Ve Ücret</legend>
         <p class="hint">Yaş aralığı kaynakta yazmıyorsa iki yaş alanını da boş bırakın; tahmin yazmayın. Ücret yazmıyorsa “Ücret notu”na “Güncel fiyat bilet sayfasında” gibi bir not girin.</p>
-        <div class="field"><label for="a-ageMin">En düşük yaş</label><input id="a-ageMin" name="ageMin" type="number" min="0" max="18" inputmode="numeric"></div>
-        <div class="field"><label for="a-ageMax">En yüksek yaş (“4+” için 18)</label><input id="a-ageMax" name="ageMax" type="number" min="0" max="18" inputmode="numeric"></div>
+        <div class="field"><label for="a-ageMin">En Düşük Yaş</label><input id="a-ageMin" name="ageMin" type="number" min="0" max="18" inputmode="numeric"></div>
+        <div class="field"><label for="a-ageMax">En Yüksek Yaş (“4+” İçin 18)</label><input id="a-ageMax" name="ageMax" type="number" min="0" max="18" inputmode="numeric"></div>
         <div class="field"><label for="a-category">Kategori *</label><select id="a-category" name="category"></select></div>
         <div class="field check"><label class="check-label"><input id="a-isFree" name="isFree" type="checkbox"> Ücretsiz</label></div>
         <div class="field"><label for="a-priceMin">Ücret (TL)</label><input id="a-priceMin" name="priceMin" inputmode="decimal" placeholder="örn. 150"></div>
-        <div class="field"><label for="a-priceNote">Ücret notu</label><input id="a-priceNote" name="priceNote" maxlength="120" placeholder="örn. “Biletix’te 120–250 TL”"></div>
+        <div class="field"><label for="a-priceNote">Ücret Notu</label><input id="a-priceNote" name="priceNote" maxlength="120" placeholder="örn. “Biletix’te 120–250 TL”"></div>
       </fieldset>
 
       <fieldset>
-        <legend>Kaynak ve bağlantılar</legend>
+        <legend>Kaynak Ve Bağlantılar</legend>
         <div class="field span-all"><label for="a-sourceId">Kaynak *</label><select id="a-sourceId" name="sourceId"></select></div>
-        <div class="field span-all"><label for="a-sourceUrl">Resmî etkinlik sayfası bağlantısı * (https://…)</label><input id="a-sourceUrl" name="sourceUrl" type="url" inputmode="url" placeholder="https://"></div>
-        <div class="field span-all"><label for="a-ticketUrl">Bilet / rezervasyon bağlantısı</label><input id="a-ticketUrl" name="ticketUrl" type="url" inputmode="url" placeholder="https://"></div>
-        <div class="field span-all"><label for="a-sourceEventId">Kaynaktaki etkinlik kimliği (varsa)</label><input id="a-sourceEventId" name="sourceEventId" maxlength="120"></div>
+        <div class="field span-all"><label for="a-sourceUrl">Resmî Etkinlik Sayfası Bağlantısı * (Https://…)</label><input id="a-sourceUrl" name="sourceUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field span-all"><label for="a-ticketUrl">Bilet / Rezervasyon Bağlantısı</label><input id="a-ticketUrl" name="ticketUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field span-all"><label for="a-sourceEventId">Kaynaktaki Etkinlik Kimliği (Varsa)</label><input id="a-sourceEventId" name="sourceEventId" maxlength="120"></div>
       </fieldset>
 
       <fieldset>
-        <legend>Görsel (yalnızca kullanım izni olanlar)</legend>
+        <legend>Görsel (Yalnızca Kullanım İzni Olanlar)</legend>
         <p class="hint">Afiş ve fotoğraflar telif hakkıyla korunur. Yalnızca size ait, lisanslı ya da kaynağın kullanıma açıkça izin verdiği görselleri ekleyin; emin değilseniz boş bırakın.</p>
-        <div class="field span-all"><label for="a-imageUrl">Görsel bağlantısı (https://…)</label><input id="a-imageUrl" name="imageUrl" type="url" inputmode="url" placeholder="https://"></div>
-        <div class="field"><label for="a-imagePermission">İzin türü</label>
+        <div class="field span-all"><label for="a-imageUrl">Görsel Bağlantısı (Https://…)</label><input id="a-imageUrl" name="imageUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field"><label for="a-imagePermission">İzin Türü</label>
           <select id="a-imagePermission" name="imagePermission">
             <option value="none">İzin yok — görsel gösterilmez</option>
             <option value="own">Bana ait</option>
@@ -141,7 +141,7 @@
             <option value="source-permitted">Kaynak kullanıma izin veriyor</option>
           </select>
         </div>
-        <div class="field"><label for="a-imageCredit">Görsel sahibi / kaynağı</label><input id="a-imageCredit" name="imageCredit" maxlength="160"></div>
+        <div class="field"><label for="a-imageCredit">Görsel Sahibi / Kaynağı</label><input id="a-imageCredit" name="imageCredit" maxlength="160"></div>
       </fieldset>
 
       <fieldset>
@@ -158,7 +158,7 @@
 
       <div class="dialog-actions">
         <button class="button" type="submit" id="kaydet">Kaydet</button>
-        <button class="button" type="button" id="yine-de" hidden>Yine de ekle</button>
+        <button class="button" type="button" id="yine-de" hidden>Yine De Ekle</button>
         <button class="button button-quiet" type="button" id="iptal">Vazgeç</button>
       </div>
     </form>
