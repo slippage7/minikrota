@@ -74,7 +74,18 @@
     "Zeytinburnu",
   ];
 
-  var CATEGORIES = ["Atölye", "Müze", "Park", "Tiyatro", "Spor", "Bilim", "Müzik"];
+  var CATEGORIES = [
+    "Atölye",
+    "Tiyatro",
+    "Müzik",
+    "Müze",
+    "Sergi",
+    "Sinema",
+    "Bilim",
+    "Spor",
+    "Park",
+    "Festival",
+  ];
 
   var AGE_BANDS = [
     { id: "0-2", label: "0–2", min: 0, max: 2 },
@@ -150,6 +161,7 @@
       event.description,
       event.district,
       event.category,
+      event.venue,
       event.address,
     ]
       .join(" ")

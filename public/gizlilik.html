@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ücretsiz Etkinlikler — Minik Rota</title>
-  <meta name="description" content="Ücretsiz örnek çocuk etkinlikleri.">
+  <title>Gizlilik — Minik Rota</title>
+  <meta name="description" content="Minik Rota gizlilik notu.">
   <meta name="theme-color" content="#c2410c">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -19,62 +19,39 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Minik Rota">
-  <meta property="og:title" content="Ücretsiz Etkinlikler — Minik Rota">
-  <meta property="og:description" content="Ücretsiz örnek çocuk etkinlikleri.">
+  <meta property="og:title" content="Gizlilik — Minik Rota">
+  <meta property="og:description" content="Minik Rota gizlilik notu.">
   <meta property="og:image" content="/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-page="free">
+<body data-page="privacy">
   <a class="skip" href="#icerik">İçeriğe geç</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="/">
+      <a class="logo" href="/" aria-label="Minik Rota ana sayfa">
         <img class="logo-mark" src="/img/emblem.svg" width="36" height="36" alt="">
-        Minik Rota
+        <span class="logo-text">
+          <span class="logo-word"><span class="logo-minik">Minik</span><span class="logo-rota">Rota</span></span>
+          <span class="logo-tag">İstanbul çocuk etkinlikleri</span>
+        </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
       <nav class="site-nav" id="site-nav" aria-label="Ana menü">
         <a href="/">Ana Sayfa</a>
         <a href="/etkinlikler">Etkinlikler</a>
-        <a href="/ucretsiz" aria-current="page">Ücretsiz Etkinlikler</a>
+        <a href="/ucretsiz">Ücretsiz Etkinlikler</a>
         <a href="/kesfet">Keşfet</a>
         <a href="/hakkimizda">Hakkımızda</a>
       </nav>
     </div>
   </header>
   <main id="icerik">
-    <div class="wrap">
-      <h1>Ücretsiz Etkinlikler</h1>
-      <p class="lede-note">Yalnızca ücreti 0 TL olan örnek kayıtlar. Bunlar da gerçek ilan değildir.</p>
-      <form class="filter-form" id="filtre">
-        <div class="field span-all">
-          <label for="q">Ara</label>
-          <input id="q" name="q" type="search" placeholder="Başlık, ilçe veya kategori" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="ilce">İlçe</label>
-          <select id="ilce" name="ilce"><option value="">Tüm ilçeler</option></select>
-        </div>
-        <div class="field">
-          <label for="tarih">Tarih</label>
-          <input id="tarih" name="tarih" type="date">
-        </div>
-        <div class="field">
-          <label for="yas">Yaş grubu</label>
-          <select id="yas" name="yas"><option value="">Tümü</option></select>
-        </div>
-        <div class="field">
-          <label for="kategori">Kategori</label>
-          <select id="kategori" name="kategori"><option value="">Tümü</option></select>
-        </div>
-        <div class="filter-actions">
-          <button class="button" type="submit">Uygula</button>
-          <a class="text-action" href="/ucretsiz">Filtreleri temizle</a>
-        </div>
-      </form>
-      <p class="result-count" id="sonuc-ozet"></p>
-      <div class="card-grid" id="sonuclar"></div>
+    <div class="wrap prose">
+      <h1>Gizlilik</h1>
+      <p>Minik Rota ziyaretçilerden hesap açmasını istemez, ödeme almaz; çerez bildirimi gerektiren izleme veya analiz aracı kullanmaz. Yalnızca site yöneticisinin oturumu için zorunlu bir oturum çerezi kullanılır.</p>
+      <p>Arama ve filtreler tarayıcınızda, sunucudan alınan herkese açık etkinlik listesi üzerinde çalışır; yazdığınız süzgeçler sunucuya gönderilmez. Adres çubuğundaki sorgu, sayfayı yenilediğinizde aynı filtreyi tekrar uygulamak içindir.</p>
+      <p>Harita ve kurum bağlantıları ilgili sitenin kendi sayfasına gider. O sitelerin gizlilik uygulamaları Minik Rota’ya ait değildir.</p>
     </div>
   </main>
   <footer class="site-footer">
@@ -89,8 +66,6 @@
       <p class="muted">Sosyal medya hesapları yakında.</p>
     </div>
   </footer>
-  <script src="/js/filter.js"></script>
-  <script src="/data/etkinlikler.js"></script>
   <script src="/js/site.js"></script>
 </body>
 </html>

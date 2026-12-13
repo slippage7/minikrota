@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yönetim — Minik Rota</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="Minik Rota ana sayfa">
+        <img class="logo-mark" src="/img/emblem.svg" width="36" height="36" alt="">
+        <span class="logo-text">
+          <span class="logo-word"><span class="logo-minik">Minik</span><span class="logo-rota">Rota</span></span>
+          <span class="logo-tag">Yönetim paneli</span>
+        </span>
+      </a>
+      <button class="button button-quiet" type="button" id="cikis" hidden>Çıkış</button>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <div class="wrap">
+      <div id="durum" class="admin-banner" role="status" hidden></div>
+
+      <section id="giris" class="admin-card login-card" hidden>
+        <h1>Yönetici girişi</h1>
+        <form id="giris-form" novalidate>
+          <div class="field">
+            <label for="sifre">Şifre</label>
+            <input id="sifre" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="form-error" id="giris-hata" role="alert" hidden></p>
+          <button class="button" type="submit">Giriş yap</button>
+        </form>
+      </section>
+
+      <section id="panel" hidden>
+        <div class="admin-tabs" role="tablist" aria-label="Yönetim bölümleri">
+          <button type="button" role="tab" id="sekme-etkinlikler" aria-selected="true" aria-controls="gorunum-etkinlikler">Etkinlikler</button>
+          <button type="button" role="tab" id="sekme-kaynaklar" aria-selected="false" aria-controls="gorunum-kaynaklar">Kaynaklar</button>
+        </div>
+
+        <div id="gorunum-etkinlikler" role="tabpanel" aria-labelledby="sekme-etkinlikler">
+          <div class="admin-toolbar">
+            <div class="field">
+              <label for="f-ara">Ara</label>
+              <input id="f-ara" type="search" placeholder="Başlık, mekân veya ilçe" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-durum">Durum</label>
+              <select id="f-durum">
+                <option value="">Tümü</option>
+                <option value="upcoming">Yaklaşan</option>
+                <option value="draft">Taslak</option>
+                <option value="published">Yayında</option>
+                <option value="cancelled">İptal</option>
+                <option value="past">Geçmiş</option>
+              </select>
+            </div>
+            <button class="button" type="button" id="yeni">+ Yeni etkinlik</button>
+          </div>
+          <p class="result-count" id="liste-ozet" aria-live="polite"></p>
+          <div id="liste" class="admin-list"></div>
+        </div>
+
+        <div id="gorunum-kaynaklar" role="tabpanel" aria-labelledby="sekme-kaynaklar" hidden>
+          <p class="lede-note">Her etkinlik bu kaynaklardan birine bağlanır. “Elle” dışındaki modlar yalnızca o kaynaktan <strong>yazılı izin ya da resmî API/veri akışı</strong> alındığında kullanılmalıdır. Şu an hiçbir kaynakla otomatik alım yapılmıyor.</p>
+          <div id="kaynak-listesi" class="admin-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="form-dialog" class="admin-dialog" aria-labelledby="form-baslik">
+    <form id="etkinlik-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="form-baslik">Yeni etkinlik</h2>
+        <button type="button" class="dialog-close" id="form-kapat" aria-label="Kapat">×</button>
+      </div>
+      <p class="form-error" id="form-genel" role="alert" hidden></p>
+      <div id="benzer-uyari" class="admin-banner warn" hidden></div>
+
+      <fieldset>
+        <legend>Etkinlik</legend>
+        <div class="field span-all"><label for="a-title">Başlık *</label><input id="a-title" name="title" maxlength="160"></div>
+        <div class="field span-all"><label for="a-summary">Kısa özet (kartta görünür)</label><input id="a-summary" name="summary" maxlength="240"></div>
+        <div class="field span-all"><label for="a-description">Açıklama</label><textarea id="a-description" name="description" rows="5" maxlength="4000"></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tarih ve saat (İstanbul saati)</legend>
+        <div class="field"><label for="a-startDate">Başlangıç tarihi *</label><input id="a-startDate" name="startDate" type="date"></div>
+        <div class="field"><label for="a-startTime">Başlangıç saati *</label><input id="a-startTime" name="startTime" type="time"></div>
+        <div class="field"><label for="a-endDate">Bitiş tarihi</label><input id="a-endDate" name="endDate" type="date"></div>
+        <div class="field"><label for="a-endTime">Bitiş saati</label><input id="a-endTime" name="endTime" type="time"></div>
+        <div class="field span-all"><label for="a-hoursNote">Saat notu (örn. “Hafta sonları 10:00–17:00”)</label><input id="a-hoursNote" name="hoursNote" maxlength="120"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Yer</legend>
+        <div class="field"><label for="a-district">İlçe *</label><select id="a-district" name="district"></select></div>
+        <div class="field"><label for="a-venueName">Mekân *</label><input id="a-venueName" name="venueName" maxlength="160"></div>
+        <div class="field span-all"><label for="a-address">Adres *</label><input id="a-address" name="address" maxlength="240"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kitle ve ücret</legend>
+        <div class="field"><label for="a-ageMin">En düşük yaş *</label><input id="a-ageMin" name="ageMin" type="number" min="0" max="18" inputmode="numeric"></div>
+        <div class="field"><label for="a-ageMax">En yüksek yaş *</label><input id="a-ageMax" name="ageMax" type="number" min="0" max="18" inputmode="numeric"></div>
+        <div class="field"><label for="a-category">Kategori *</label><select id="a-category" name="category"></select></div>
+        <div class="field check"><label class="check-label"><input id="a-isFree" name="isFree" type="checkbox"> Ücretsiz</label></div>
+        <div class="field"><label for="a-priceMin">Ücret (TL)</label><input id="a-priceMin" name="priceMin" inputmode="decimal" placeholder="örn. 150"></div>
+        <div class="field"><label for="a-priceNote">Ücret notu</label><input id="a-priceNote" name="priceNote" maxlength="120" placeholder="örn. “Biletix’te 120–250 TL”"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kaynak ve bağlantılar</legend>
+        <div class="field span-all"><label for="a-sourceId">Kaynak *</label><select id="a-sourceId" name="sourceId"></select></div>
+        <div class="field span-all"><label for="a-sourceUrl">Resmî etkinlik sayfası bağlantısı * (https://…)</label><input id="a-sourceUrl" name="sourceUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field span-all"><label for="a-ticketUrl">Bilet / rezervasyon bağlantısı</label><input id="a-ticketUrl" name="ticketUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field span-all"><label for="a-sourceEventId">Kaynaktaki etkinlik kimliği (varsa)</label><input id="a-sourceEventId" name="sourceEventId" maxlength="120"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Görsel (yalnızca kullanım izni olanlar)</legend>
+        <p class="hint">Afiş ve fotoğraflar telif hakkıyla korunur. Yalnızca size ait, lisanslı ya da kaynağın kullanıma açıkça izin verdiği görselleri ekleyin; emin değilseniz boş bırakın.</p>
+        <div class="field span-all"><label for="a-imageUrl">Görsel bağlantısı (https://…)</label><input id="a-imageUrl" name="imageUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field"><label for="a-imagePermission">İzin türü</label>
+          <select id="a-imagePermission" name="imagePermission">
+            <option value="none">İzin yok — görsel gösterilmez</option>
+            <option value="own">Bana ait</option>
+            <option value="licensed">Lisanslı</option>
+            <option value="source-permitted">Kaynak kullanıma izin veriyor</option>
+          </select>
+        </div>
+        <div class="field"><label for="a-imageCredit">Görsel sahibi / kaynağı</label><input id="a-imageCredit" name="imageCredit" maxlength="160"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Yayın</legend>
+        <div class="field"><label for="a-status">Durum</label>
+          <select id="a-status" name="status">
+            <option value="draft">Taslak (sitede görünmez)</option>
+            <option value="published">Yayında</option>
+            <option value="cancelled">İptal edildi</option>
+          </select>
+        </div>
+        <div class="field check"><label class="check-label"><input id="a-markChecked" type="checkbox" checked> Kaynağı şimdi kontrol ettim (son kontrol tarihini güncelle)</label></div>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button class="button" type="submit" id="kaydet">Kaydet</button>
+        <button class="button" type="button" id="yine-de" hidden>Yine de ekle</button>
+        <button class="button button-quiet" type="button" id="iptal">Vazgeç</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/filter.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

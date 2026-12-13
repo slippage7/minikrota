@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Etkinlikler — Minik Rota</title>
-  <meta name="description" content="İstanbul çocuk etkinliklerini ilçe, tarih, yaş, kategori ve ücrete göre süz.">
+  <title>Ücretsiz Etkinlikler — Minik Rota</title>
+  <meta name="description" content="Ücretsiz örnek çocuk etkinlikleri.">
   <meta name="theme-color" content="#c2410c">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -19,25 +19,28 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Minik Rota">
-  <meta property="og:title" content="Etkinlikler — Minik Rota">
-  <meta property="og:description" content="İstanbul çocuk etkinliklerini ilçe, tarih, yaş, kategori ve ücrete göre süz.">
+  <meta property="og:title" content="Ücretsiz Etkinlikler — Minik Rota">
+  <meta property="og:description" content="Ücretsiz örnek çocuk etkinlikleri.">
   <meta property="og:image" content="/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-page="list">
+<body data-page="free">
   <a class="skip" href="#icerik">İçeriğe geç</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="/">
+      <a class="logo" href="/" aria-label="Minik Rota ana sayfa">
         <img class="logo-mark" src="/img/emblem.svg" width="36" height="36" alt="">
-        Minik Rota
+        <span class="logo-text">
+          <span class="logo-word"><span class="logo-minik">Minik</span><span class="logo-rota">Rota</span></span>
+          <span class="logo-tag">İstanbul çocuk etkinlikleri</span>
+        </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
       <nav class="site-nav" id="site-nav" aria-label="Ana menü">
         <a href="/">Ana Sayfa</a>
-        <a href="/etkinlikler" aria-current="page">Etkinlikler</a>
-        <a href="/ucretsiz">Ücretsiz Etkinlikler</a>
+        <a href="/etkinlikler">Etkinlikler</a>
+        <a href="/ucretsiz" aria-current="page">Ücretsiz Etkinlikler</a>
         <a href="/kesfet">Keşfet</a>
         <a href="/hakkimizda">Hakkımızda</a>
       </nav>
@@ -45,8 +48,8 @@
   </header>
   <main id="icerik">
     <div class="wrap">
-      <h1>Etkinlikler</h1>
-      <p class="lede-note">Listelenen kayıtlar gerçek ilan değildir. Her kart <strong>Örnek Etkinlik</strong> olarak işaretlidir. Geçmiş örnekler de burada görünür ve “Tarihi geçti” yazar.</p>
+      <h1>Ücretsiz Etkinlikler</h1>
+      <p class="lede-note">Yalnızca ücretsiz olarak duyurulan yaklaşan etkinlikler.</p>
       <form class="filter-form" id="filtre">
         <div class="field span-all">
           <label for="q">Ara</label>
@@ -62,25 +65,15 @@
         </div>
         <div class="field">
           <label for="yas">Yaş grubu</label>
-          <select id="yas" name="yas">
-            <option value="">Tümü</option>
-          </select>
+          <select id="yas" name="yas"><option value="">Tümü</option></select>
         </div>
         <div class="field">
           <label for="kategori">Kategori</label>
           <select id="kategori" name="kategori"><option value="">Tümü</option></select>
         </div>
-        <div class="field">
-          <label for="ucret">Ücret</label>
-          <select id="ucret" name="ucret">
-            <option value="">Tümü</option>
-            <option value="ucretsiz">Ücretsiz</option>
-            <option value="ucretli">Ücretli</option>
-          </select>
-        </div>
         <div class="filter-actions">
           <button class="button" type="submit">Uygula</button>
-          <a class="text-action" href="/etkinlikler">Filtreleri temizle</a>
+          <a class="text-action" href="/ucretsiz">Filtreleri temizle</a>
         </div>
       </form>
       <p class="result-count" id="sonuc-ozet"></p>
@@ -100,7 +93,6 @@
     </div>
   </footer>
   <script src="/js/filter.js"></script>
-  <script src="/data/etkinlikler.js"></script>
   <script src="/js/site.js"></script>
 </body>
 </html>

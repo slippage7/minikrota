@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Etkinlikler — Minik Rota</title>
+  <meta name="description" content="İstanbul çocuk etkinliklerini ilçe, tarih, yaş, kategori ve ücrete göre süz.">
+  <meta name="theme-color" content="#c2410c">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Minik Rota">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Minik Rota">
+  <meta property="og:title" content="Etkinlikler — Minik Rota">
+  <meta property="og:description" content="İstanbul çocuk etkinliklerini ilçe, tarih, yaş, kategori ve ücrete göre süz.">
+  <meta property="og:image" content="/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="list">
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="Minik Rota ana sayfa">
+        <img class="logo-mark" src="/img/emblem.svg" width="36" height="36" alt="">
+        <span class="logo-text">
+          <span class="logo-word"><span class="logo-minik">Minik</span><span class="logo-rota">Rota</span></span>
+          <span class="logo-tag">İstanbul çocuk etkinlikleri</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/etkinlikler" aria-current="page">Etkinlikler</a>
+        <a href="/ucretsiz">Ücretsiz Etkinlikler</a>
+        <a href="/kesfet">Keşfet</a>
+        <a href="/hakkimizda">Hakkımızda</a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik">
+    <div class="wrap">
+      <h1>Etkinlikler</h1>
+      <p class="lede-note">Yaklaşan çocuk etkinlikleri. Tarihi geçen etkinlikler listeden otomatik kalkar; her etkinlikte resmî kaynağın bağlantısı bulunur.</p>
+      <form class="filter-form" id="filtre">
+        <div class="field span-all">
+          <label for="q">Ara</label>
+          <input id="q" name="q" type="search" placeholder="Başlık, ilçe veya kategori" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="ilce">İlçe</label>
+          <select id="ilce" name="ilce"><option value="">Tüm ilçeler</option></select>
+        </div>
+        <div class="field">
+          <label for="tarih">Tarih</label>
+          <input id="tarih" name="tarih" type="date">
+        </div>
+        <div class="field">
+          <label for="yas">Yaş grubu</label>
+          <select id="yas" name="yas">
+            <option value="">Tümü</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="kategori">Kategori</label>
+          <select id="kategori" name="kategori"><option value="">Tümü</option></select>
+        </div>
+        <div class="field">
+          <label for="ucret">Ücret</label>
+          <select id="ucret" name="ucret">
+            <option value="">Tümü</option>
+            <option value="ucretsiz">Ücretsiz</option>
+            <option value="ucretli">Ücretli</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="button" type="submit">Uygula</button>
+          <a class="text-action" href="/etkinlikler">Filtreleri temizle</a>
+        </div>
+      </form>
+      <p class="result-count" id="sonuc-ozet"></p>
+      <div class="card-grid" id="sonuclar"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Minik Rota</p>
+      <p>Küçük keşifler, güzel anılar.</p>
+      <nav aria-label="Alt menü">
+        <a href="/hakkimizda">Hakkımızda</a>
+        <a href="/gizlilik">Gizlilik</a>
+        <a href="/hakkimizda#iletisim">İletişim</a>
+      </nav>
+      <p class="muted">Sosyal medya hesapları yakında.</p>
+    </div>
+  </footer>
+  <script src="/js/filter.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>
