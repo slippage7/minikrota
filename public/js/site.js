@@ -38,6 +38,8 @@
   }
 
   function formatAge(event) {
+    if (event.ageMin == null || event.ageMax == null) return "Yaş belirtilmemiş";
+    if (event.ageMax >= 18) return event.ageMin + "+ yaş";
     return event.ageMin === event.ageMax ? event.ageMin + " yaş" : event.ageMin + "–" + event.ageMax + " yaş";
   }
 
@@ -396,7 +398,7 @@
       fact("İlçe", '<a href="/etkinlikler?ilce=' + encodeURIComponent(found.district) + '">' + esc(found.district) + "</a>"),
       fact("Mekân", esc(found.venue)),
       fact("Adres", esc(found.address) + ' · <a href="' + esc(mapsHref(found)) + '" rel="noopener noreferrer" target="_blank">Haritada aç</a>'),
-      fact("Yaş aralığı", esc(formatAge(found))),
+      fact("Yaş aralığı", esc(formatAge(found)) + (found.ageMin == null ? " · kaynakta belirtilmemiş" : "")),
       fact("Ücret", priceText),
       fact("Kategori", '<a href="/etkinlikler?kategori=' + encodeURIComponent(found.category) + '">' + esc(found.category) + "</a>"),
       fact("Kaynak", esc(found.sourceName)),

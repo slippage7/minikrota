@@ -110,6 +110,7 @@
 
   function agesOverlap(event, bandId) {
     if (!bandId) return true;
+    if (event.ageMin == null || event.ageMax == null) return false; // yaş belirtilmemişse yaş filtresine girmez
     var band = null;
     for (var i = 0; i < AGE_BANDS.length; i++) {
       if (AGE_BANDS[i].id === bandId) band = AGE_BANDS[i];
