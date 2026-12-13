@@ -1073,3 +1073,37 @@ select:focus {
   .la-bus, .la-pin { animation: none; }
   .la-bus { opacity: 1; transform: translate(34px, 7px); }
 }
+
+/* ---------- Ana sayfa hero hareketli sahnesi (yalnızca transform animasyonu) ---------- */
+
+.hero-art { overflow: visible; }
+.hero-art .hb, .hero-art .hc, .hero-art .hpin, .hero-art .hflag { transform-box: fill-box; transform-origin: center; }
+.hero-art .hb { transform-origin: 50% 40%; animation: hb-float 6s ease-in-out infinite alternate; }
+.hero-art .hb2 { animation-duration: 7.5s; animation-delay: -2s; }
+.hero-art .hb3 { animation-duration: 5.2s; animation-delay: -3.4s; }
+.hero-art .hc { animation: hc-drift 16s ease-in-out infinite alternate; }
+.hero-art .hc2 { animation-duration: 22s; animation-delay: -8s; }
+.hero-art .hpin { transform-origin: 50% 100%; animation: hpin-bob 2.6s ease-in-out infinite; }
+.hero-art .hpin2 { animation-delay: -1.3s; }
+.hero-art .hflag { transform-origin: 0% 50%; animation: hflag-wave 1.6s ease-in-out infinite alternate; }
+
+@keyframes hb-float {
+  0%   { transform: translate(0, 6px) rotate(-3deg); }
+  100% { transform: translate(5px, -14px) rotate(3deg); }
+}
+@keyframes hc-drift {
+  0%   { transform: translateX(-26px); }
+  100% { transform: translateX(34px); }
+}
+@keyframes hpin-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.04); }
+}
+@keyframes hflag-wave {
+  0%   { transform: scaleX(1) skewY(0deg); }
+  100% { transform: scaleX(0.88) skewY(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .hb, .hero-art .hc, .hero-art .hpin, .hero-art .hflag { animation: none; }
+}
