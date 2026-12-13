@@ -1043,3 +1043,21 @@ select:focus {
 .button-link a:hover { text-decoration: none; filter: brightness(0.96); }
 
 .detail-note { color: var(--muted); font-size: 0.92rem; margin: 0.5rem 0 1rem; }
+
+/* ---------- Logo yanındaki hareketli rota ---------- */
+
+.logo-anim { display: none; flex: none; color: var(--brand); margin-left: 0.15rem; overflow: visible; }
+.la-path { animation: la-march 1.4s linear infinite; }
+.la-pin { transform-origin: 68px 25px; animation: la-bob 2.2s ease-in-out infinite; }
+
+@keyframes la-march { to { stroke-dashoffset: -7; } }
+@keyframes la-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (min-width: 1000px) { .logo-anim { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .la-path, .la-pin { animation: none; }
+}
