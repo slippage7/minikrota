@@ -118,21 +118,54 @@
   /* ---------- Veri ---------- */
 
   var cache = null;
+  var STORE_KEY = "mr-etkinlikler";
+  var STORE_TTL = 5 * 60 * 1000;
 
-  function loadEvents() {
-    if (cache) return cache;
-    cache = fetch("/api/events", { headers: { Accept: "application/json" } })
+  function readStore() {
+    try {
+      var raw = sessionStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || Date.now() - data.t > STORE_TTL || !Array.isArray(data.events)) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+
+  function writeStore(body) {
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ t: Date.now(), events: body.events, configured: body.configured !== false })); } catch (e) {}
+  }
+
+  function fetchEvents() {
+    return fetch("/api/events", { headers: { Accept: "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("http " + res.status);
         return res.json();
       })
       .then(function (body) {
+        if (Array.isArray(body.events)) writeStore(body);
         return { events: Array.isArray(body.events) ? body.events : [], configured: body.configured !== false, failed: false };
-      })
-      .catch(function () {
-        return { events: [], configured: true, failed: true };
       });
+  }
+
+  /* Sayfalar arası geçişte liste anında gelsin diye son yanıt kısa süre saklanır. */
+  function loadEvents() {
+    if (cache) return cache;
+    var stored = readStore();
+    if (stored) {
+      cache = Promise.resolve({ events: stored.events, configured: stored.configured, failed: false });
+      fetchEvents().catch(function () {}); // arka planda tazele
+      return cache;
+    }
+    cache = fetchEvents().catch(function () {
+      return { events: [], configured: true, failed: true };
+    });
     return cache;
+  }
+
+  function skeleton(n) {
+    var out = "";
+    for (var i = 0; i < n; i++) out += '<div class="card skeleton" aria-hidden="true"><span></span><span></span><span></span></div>';
+    return out;
   }
 
   function noDataMessage(result) {
@@ -266,6 +299,10 @@
     fillFilterForm(document.getElementById("arama"));
     var label = document.getElementById("hafta-etiket");
     if (label) label.textContent = weekendLabel(filter);
+    ["yaklasan", "hafta-sonu", "ucretsiz-liste"].forEach(function (id) {
+      var g = document.getElementById(id);
+      if (g) g.innerHTML = skeleton(2);
+    });
 
     loadEvents().then(function (result) {
       var all = result.events;
@@ -308,7 +345,7 @@
     var list = document.getElementById("sonuclar");
     fillFilterForm(form);
     writeForm(form, queryFromLocation());
-    if (list) list.innerHTML = '<p class="result-count">Etkinlikler yükleniyor…</p>';
+    if (list) list.innerHTML = skeleton(3);
 
     loadEvents().then(function (result) {
       function apply(fromUser) {
