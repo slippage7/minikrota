@@ -2,12 +2,12 @@
 (function () {
   "use strict";
 
-  var STATUS_LABEL = { draft: "Taslak", published: "Yayında", cancelled: "İptal" };
+  var STATUS_LABEL = { draft: "Taslak", published: "Yayında", cancelled: "İptal", archived: "Arşiv" };
   var MODE_LABEL = { manual: "Elle", beklemede: "İzin bekleniyor", "izinli-api": "İzinli API/akış" };
   var FIELDS = [
     "title", "summary", "description", "startDate", "startTime", "endDate", "endTime", "hoursNote",
     "district", "venueName", "address", "ageMin", "ageMax", "category", "isFree", "priceMin", "priceNote",
-    "sourceId", "sourceUrl", "ticketUrl", "sourceEventId", "imageUrl", "imagePermission", "imageCredit", "status",
+    "organizer", "sourceId", "sourceUrl", "ticketUrl", "sourceEventId", "imageUrl", "imagePermission", "imageCredit", "status",
   ];
 
   var state = { sources: [], districts: [], categories: [], editingId: null, listTimer: null };
@@ -171,6 +171,9 @@
     }
     if (ev.status === "published") {
       actions.push(el("button", { class: "button button-quiet", type: "button", text: "Yayından al", onclick: function () { act(ev.id, "unpublish"); } }));
+    }
+    if (ev.status !== "archived") {
+      actions.push(el("button", { class: "button button-quiet", type: "button", text: "Arşivle", onclick: function () { act(ev.id, "archive"); } }));
     }
     if (ev.status !== "cancelled") {
       actions.push(el("button", { class: "button button-quiet", type: "button", text: "İptal edildi", onclick: function () { if (window.confirm("Etkinlik iptal edildi olarak işaretlensin ve sitede gizlensin mi?")) act(ev.id, "cancel"); } }));
@@ -374,4 +377,30 @@
   }
 
   boot();
+
+  /* Görsel yükleme: dosya base64 olarak gönderilir, dönen adres görsel alanına yazılır. */
+  var fileInput = document.getElementById("a-imageFile");
+  if (fileInput) {
+    fileInput.addEventListener("change", function () {
+      var file = fileInput.files && fileInput.files[0];
+      var note = $("a-imageNote");
+      if (!file) return;
+      if (file.size > 1500 * 1024) { note.textContent = "Dosya 1,5 MB'dan büyük; daha küçük bir görsel seçin."; fileInput.value = ""; return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = String(reader.result).split(",")[1] || "";
+        note.textContent = "Yükleniyor…";
+        api("/api/admin/upload", { method: "POST", body: { contentType: file.type, data: data } }).then(function (r) {
+          if (r.ok && r.data.url) {
+            $("a-imageUrl").value = r.data.url;
+            note.textContent = "Yüklendi. Şimdi izin türünü ve görsel sahibini girin.";
+          } else {
+            note.textContent = r.data.error || "Yüklenemedi.";
+          }
+          fileInput.value = "";
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 })();

@@ -198,3 +198,33 @@ test("genel API tarayıcı önbelleğini kullandırmaz (yalnızca CDN kısa sür
   assert.doesNotMatch(r.headers["cache-control"], /stale-while-revalidate/);
   await close();
 });
+
+test("organizatör, arşivleme ve görsel yükleme", async () => {
+  const { close } = await freshDb();
+  const upload = require("../api/admin/upload");
+  const cookie = await adminCookie();
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
+
+  const up = await call(upload, { method: "POST", headers: AX(cookie), body: { contentType: "image/png", data: png.toString("base64") } });
+  assert.equal(up.status, 201);
+  assert.match(up.json.url, /^\/api\/image\?id=/);
+  const bad = await call(upload, { method: "POST", headers: AX(cookie), body: { contentType: "image/png", data: Buffer.from("not an image").toString("base64") } });
+  assert.equal(bad.status, 422);
+
+  const created = await call(adminEvents, { method: "POST", headers: AX(cookie), body: sample({
+    title: "Görselli Etkinlik", status: "published", organizer: "Test Belediyesi",
+    imageUrl: up.json.url, imagePermission: "own", imageCredit: "Minik Rota",
+  }) });
+  assert.equal(created.status, 201);
+  const id = created.json.event.id;
+  let pub = await call(publicApi);
+  assert.equal(pub.json.events[0].organizer, "Test Belediyesi");
+  assert.equal(pub.json.events[0].imageUrl, up.json.url);
+
+  const arch = await call(adminEvents, { method: "PATCH", query: { id }, headers: AX(cookie), body: { action: "archive" } });
+  assert.equal(arch.status, 200);
+  assert.equal(arch.json.event.status, "archived");
+  pub = await call(publicApi);
+  assert.equal(pub.json.events.length, 0);
+  await close();
+});

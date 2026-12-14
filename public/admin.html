@@ -68,6 +68,7 @@
                 <option value="draft">Taslak</option>
                 <option value="published">Yayında</option>
                 <option value="cancelled">İptal</option>
+                <option value="archived">Arşiv</option>
                 <option value="past">Geçmiş</option>
               </select>
             </div>
@@ -130,6 +131,7 @@
 
       <fieldset>
         <legend>Kaynak Ve Bağlantılar</legend>
+        <div class="field span-all"><label for="a-organizer">Organizatör</label><input id="a-organizer" name="organizer" maxlength="120" placeholder="örn. Kadıköy Belediyesi"></div>
         <div class="field span-all"><label for="a-sourceId">Kaynak *</label><select id="a-sourceId" name="sourceId"></select></div>
         <div class="field span-all"><label for="a-sourceUrl">Resmî Etkinlik Sayfası Bağlantısı * (Https://…)</label><input id="a-sourceUrl" name="sourceUrl" type="url" inputmode="url" placeholder="https://"></div>
         <div class="field span-all"><label for="a-ticketUrl">Bilet / Rezervasyon Bağlantısı</label><input id="a-ticketUrl" name="ticketUrl" type="url" inputmode="url" placeholder="https://"></div>
@@ -139,7 +141,8 @@
       <fieldset>
         <legend>Görsel (Yalnızca Kullanım İzni Olanlar)</legend>
         <p class="hint">Afiş ve fotoğraflar telif hakkıyla korunur. Yalnızca size ait, lisanslı ya da kaynağın kullanıma açıkça izin verdiği görselleri ekleyin; emin değilseniz boş bırakın.</p>
-        <div class="field span-all"><label for="a-imageUrl">Görsel Bağlantısı (Https://…)</label><input id="a-imageUrl" name="imageUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field span-all"><label for="a-imageFile">Görsel Yükle (JPEG, PNG, WebP · En Çok 1,5 MB)</label><input id="a-imageFile" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint" id="a-imageNote">Yükleme, kullanım izni olduğu anlamına gelmez; aşağıdan izin türünü seçin.</p></div>
+        <div class="field span-all"><label for="a-imageUrl">Görsel Bağlantısı (Https://… Veya Yüklenen)</label><input id="a-imageUrl" name="imageUrl" type="url" inputmode="url" placeholder="https://"></div>
         <div class="field"><label for="a-imagePermission">İzin Türü</label>
           <select id="a-imagePermission" name="imagePermission">
             <option value="none">İzin yok — görsel gösterilmez</option>
@@ -158,6 +161,7 @@
             <option value="draft">Taslak (sitede görünmez)</option>
             <option value="published">Yayında</option>
             <option value="cancelled">İptal edildi</option>
+            <option value="archived">Arşivlendi (sitede görünmez)</option>
           </select>
         </div>
         <div class="field check"><label class="check-label"><input id="a-markChecked" type="checkbox" checked> Kaynağı şimdi kontrol ettim (son kontrol tarihini güncelle)</label></div>

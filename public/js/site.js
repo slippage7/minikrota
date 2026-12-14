@@ -76,6 +76,7 @@
 
   /* Yalnızca http(s) bağlantılara izin ver. */
   function safeUrl(url) {
+    if (/^\/api\/image\?id=[0-9a-f-]{36}$/i.test(String(url))) return String(url);
     try {
       var u = new URL(String(url));
       return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : "";
@@ -438,6 +439,7 @@
       fact("Yaş Aralığı", esc(formatAge(found)) + (found.ageMin == null ? " · kaynakta belirtilmemiş" : "")),
       fact("Ücret", priceText),
       fact("Kategori", '<a href="/etkinlikler?kategori=' + encodeURIComponent(found.category) + '">' + esc(found.category) + "</a>"),
+      found.organizer ? fact("Organizatör", esc(found.organizer)) : "",
       fact("Kaynak", esc(found.sourceName)),
       fact("Son Kontrol", esc(formatISODate(found.verified))),
       "</dl>",

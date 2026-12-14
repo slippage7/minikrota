@@ -19,7 +19,7 @@ function conflictBody(err) {
 /* Yönetim uç noktası:
    GET    ?status=&q=        liste           GET ?id=            tek kayıt
    POST   {…alanlar…}        oluştur          PUT ?id=            güncelle
-   PATCH  ?id=  {action}     publish | unpublish | cancel | mark_checked
+   PATCH  ?id=  {action}     publish | unpublish | cancel | archive | mark_checked
    DELETE ?id=               kalıcı sil */
 module.exports = route({ methods: ["GET", "POST", "PUT", "PATCH", "DELETE"], admin: true }, async (ctx) => {
   const { db, method, query, body } = ctx;
@@ -75,7 +75,7 @@ module.exports = route({ methods: ["GET", "POST", "PUT", "PATCH", "DELETE"], adm
       const e = await events.markChecked(db, id);
       return e ? ctx.send(200, { event: e }) : ctx.send(404, { error: "Kayıt bulunamadı." });
     }
-    const target = { publish: "published", unpublish: "draft", cancel: "cancelled" }[action];
+    const target = { publish: "published", unpublish: "draft", cancel: "cancelled", archive: "archived" }[action];
     if (!target) return ctx.send(400, { error: "Bilinmeyen işlem." });
     const current = await events.getAdmin(db, id);
     if (!current) return ctx.send(404, { error: "Kayıt bulunamadı." });
